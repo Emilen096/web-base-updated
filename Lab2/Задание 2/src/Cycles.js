@@ -14,7 +14,7 @@ export function iterationCount(a) {
     let count = 0;
 
     while (a > 0.1) {
-        a = a / 2;
+        a /= 2;
         count++;
     }
 
@@ -26,12 +26,7 @@ export function symbolsReplace(message) {
     let i = 0;
 
     do {
-        if ((i + 1) % 3 === 0) {
-            result += '_';
-        } else {
-            result += message[i];
-        }
-
+        result += (i + 1) % 3 === 0 ? '_' : message[i];
         i++;
     } while (i < message.length);
 
