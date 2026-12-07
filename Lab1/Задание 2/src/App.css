@@ -18,8 +18,7 @@ body,
     height: 100px;
     border-radius: 50%;
     background-color: #DAA520;
-    cursor: pointer;
-    transition: background-color 0.5s ease-in-out, transform 0.5s ease-in-out;
+    transition: transform 0.4s ease, background-color 0.4s ease;
 }
 
 .flex-container div:nth-child(2),
@@ -31,27 +30,26 @@ body,
     align-self: flex-end;
 }
 
+.flex-container div:hover {
+    transform: translateY(40px);
+}
+
 .flex-container div:nth-child(1):hover {
-    background-color: #FF6B6B;
-    transform: translateY(50px);
+    background-color: #e74c3c;
 }
 
 .flex-container div:nth-child(2):hover {
-    background-color: #4ECDC4;
-    transform: translateY(50px);
+    background-color: #3498db;
 }
 
 .flex-container div:nth-child(3):hover {
-    background-color: #95E1D3;
-    transform: translateY(50px);
+    background-color: #2ecc71;
 }
 
 .flex-container div:nth-child(4):hover {
-    background-color: #F38181;
-    transform: translateY(50px);
+    background-color: #9b59b6;
 }
 
 .flex-container div:nth-child(5):hover {
-    background-color: #AA96DA;
-    transform: translateY(50px);
+    background-color: #f39c12;
 }
