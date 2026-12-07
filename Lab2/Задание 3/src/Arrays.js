@@ -10,12 +10,8 @@ export function arrayFiltering(data) {
 }
 
 export function arrayPushing(array1, array2) {
-    const result = [];
-
-    for (let i = 0; i < array1.length; i++) {
-        result.push(array1[i]);
-        result.push(array2[i]);
-    }
-
-    return result;
+    return array1.reduce((result, value, index) => {
+        result.push(value, array2[index]);
+        return result;
+    }, []);
 }
