@@ -1,10 +1,12 @@
 export function personUpdate(data) {
     if (data.gender === 'female') {
         delete data.age;
+        return data;
     }
 
-    if (data.gender === 'male' && data.income === undefined) {
+    if (data.gender === 'male' && !Object.hasOwn(data, 'income')) {
         data.income = 100000;
+        return data;
     }
 
     return data;
