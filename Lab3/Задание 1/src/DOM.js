@@ -6,21 +6,19 @@ export function appendToBody(tag, content, count) {
     }
 }
 
-export function generateTree(childrenCount, level) {
-    function createBranch(currentLevel) {
-        const element = document.createElement('div');
-        element.className = `item_${currentLevel}`;
+export function generateTree(childrenCount, level, currentLevel = 1) {
+    const element = document.createElement('div');
+    element.className = `item_${currentLevel}`;
 
-        if (currentLevel < level) {
-            for (let i = 0; i < childrenCount; i++) {
-                element.append(createBranch(currentLevel + 1));
-            }
+    if (currentLevel < level) {
+        for (let i = 0; i < childrenCount; i++) {
+            element.append(
+                generateTree(childrenCount, level, currentLevel + 1),
+            );
         }
-
-        return element;
     }
 
-    return createBranch(1);
+    return element;
 }
 
 export function replaceNodes() {
@@ -30,11 +28,7 @@ export function replaceNodes() {
     for (const node of nodes) {
         const section = document.createElement('section');
         section.className = node.className;
-
-        while (node.firstChild) {
-            section.append(node.firstChild);
-        }
-
+        section.append(...node.childNodes);
         node.replaceWith(section);
     }
 
