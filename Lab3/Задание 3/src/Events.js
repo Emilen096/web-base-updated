@@ -2,7 +2,7 @@ export function createButton() {
     const button = document.createElement('button');
     button.textContent = 'Удали меня';
 
-    button.addEventListener('click', function () {
+    button.addEventListener('click', () => {
         button.remove();
     });
 
@@ -12,16 +12,16 @@ export function createButton() {
 export function createArrList(arr) {
     const list = document.createElement('ul');
 
-    for (const text of arr) {
+    arr.forEach((text) => {
         const item = document.createElement('li');
         item.textContent = text;
 
-        item.addEventListener('mouseover', function () {
+        item.addEventListener('mouseover', () => {
             item.title = item.textContent;
         });
 
         list.append(item);
-    }
+    });
 
     document.body.append(list);
 }
@@ -33,7 +33,7 @@ export function createLink() {
 
     let firstClick = true;
 
-    link.addEventListener('click', function (event) {
+    link.addEventListener('click', (event) => {
         if (firstClick) {
             event.preventDefault();
             link.textContent += ` ${link.href}`;
@@ -52,16 +52,16 @@ export function createList() {
     firstItem.textContent = 'Пункт';
     button.textContent = 'Добавить пункт';
 
-    function addExclamation(item) {
-        item.addEventListener('click', function () {
+    const addExclamation = (item) => {
+        item.addEventListener('click', () => {
             item.textContent += '!';
         });
-    }
+    };
 
     addExclamation(firstItem);
     list.append(firstItem);
 
-    button.addEventListener('click', function () {
+    button.addEventListener('click', () => {
         const item = document.createElement('li');
         item.textContent = 'Пункт';
         addExclamation(item);
