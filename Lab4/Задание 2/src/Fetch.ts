@@ -1,17 +1,23 @@
-import { Api, CommentDTO, PostDTO } from "./Api";
+export function mock(ms: number): Promise<number> {
+    return new Promise((resolve) => {
+        setTimeout(() => resolve(ms), ms);
+    });
+}
 
-const api = new Api();
+export function getData(): Promise<number[]> {
+    return Promise.all([
+        mock(100),
+        mock(200),
+        mock(300)
+    ]);
+}
 
-/**
- * Необходимо реализовать функцию для получения первых 5 постов с нечётными id
- */
-export async function getOddPosts(): Promise<PostDTO[]> {
-
-};
-
-/**
- * Необходимо реализовать функцию для получения первых 5 комментариев с чётными id
- */
-export async function getEvenComments(): Promise<CommentDTO[]> {
-
+export async function catchException(): Promise<string | undefined> {
+    try {
+        await Promise.reject(new Error('my error'));
+    } catch (err) {
+        if (err instanceof Error) {
+            return err.message;
+        }
+    }
 }
