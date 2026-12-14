@@ -4,8 +4,11 @@ export function personUpdate(data) {
         return data;
     }
 
-    if (data.gender === 'male' && !Object.hasOwn(data, 'income')) {
-        data.income = 100000;
+    if (data.gender === 'male') {
+        if (!Object.hasOwn(data, 'income')) {
+            data.income = 100000;
+        }
+
         return data;
     }
 
@@ -19,7 +22,7 @@ export function objectFieldsList(obj1, obj2, obj3) {
         ...Object.keys(obj3),
     ];
 
-    return [...new Set(fields)].sort();
+    return Array.from(new Set(fields)).sort();
 }
 
 export function objectClone(obj, count) {
